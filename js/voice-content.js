@@ -158,4 +158,15 @@ export const CHOIR_FOLDERS = [
   { id: 'musical', title: 'Musical · Mysterious Worlds', blurb: 'Deine Stücke fürs Musical, in Probenreihenfolge.' },
   { id: 'schule', title: 'Schulchor', blurb: 'Aktuelle Stücke aus dem Schulchor.' },
 ];
-export const CHOIR_PIECES = {};
+export const CHOIR_PIECES = {
+  // Gemeinfreier Choralsatz (Mendelssohn, bearb. W. H. Cummings 1856) nach der Mutopia-Ausgabe, nach E-Dur transponiert
+  'hark-herald-choral': V({
+    title: 'Hark! the Herald Angels Sing', by: 'F. Mendelssohn · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'schule',
+    tempo: 100, key: 'E', partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'B3/q E4/q E4/q. D#4/e | E4/q G#4/q G#4/q F#4/q | B4/q B4/q B4/q. A4/e | G#4/q F#4/q G#4/h | B3/q E4/q E4/q. D#4/e | E4/q G#4/q G#4/q F#4/q | B4/q F#4/q F#4/q. D#4/e | D#4/q C#4/q B3/h | B4/q B4/q B4/q E4/q | A4/q G#4/q G#4/q F#4/q | B4/q B4/q B4/q E4/q | A4/q G#4/q G#4/q F#4/q | C#5/q C#5/q C#5/q B4/q | A4/q G#4/q A4/h | F#4/q G#4/e A4/e B4/q. E4/e | E4/q F#4/q G#4/h | C#5/q. C#5/e C#5/q B4/q | A4/q G#4/q A4/h | F#4/q G#4/e A4/e B4/q. E4/e | E4/q F#4/q E4/h',
+      A: 'B3/q B3/q B3/q. B3/e | B3/q E4/q E4/q D#4/q | E4/q D#4/q C#4/q F#4/e F#4/e | E4/q D#4/q E4/h | B3/q B3/q B3/q. B3/e | G#3/q E4/q E4/h | D#4/q C#4/q D#4/q. B3/e | B3/q A#3/q B3/h | B3/q B3/q B3/q E4/q | F#4/q E4/q E4/q D#4/q | B3/q B3/q B3/q E4/q | F#4/q E4/q E4/q D#4/q | A4/q A4/q A4/q G#4/q | F#4/q F4/q F#4/h | D#4/q D#4/q E4/q. B3/e | B3/q D#4/q E4/h | A4/q. A4/e A4/q G#4/q | F#4/q F4/q F#4/h | B3/q D#4/q E4/q. B3/e | B3/q D#4/q B3/h',
+      T: 'G#4/q G#4/q G#4/q. F#4/e | E4/q B4/q B4/h | B4/q B4/q C#5/q C#5/q | B4/q B4/q B4/h | G#4/q G#4/q G#4/q. F#4/e | E4/q B4/q C#5/h | G#4/q F#4/q F#4/q D#4+F#4/q | E4+G#4/q E4/q D#4/h | B4/q B4/q B4/q B4/q | B4/q B4/q B4/h | B4/q B4/q B4/q B4/q | B4/q B4/q B4/h | C#5/q C#5/q C#5/q C#5/q | C#5/q C#5/q C#5/h | B4/q B4/q B4/q. G#4/e | G#4/q A4/q G#4/h | C#5/q C#5/q C#5/q B4/q | F#4+A4/q F4+G#4/q A4/h | B4/q B4/q B4/q. G#4/e | G#4/q A4/q G#4/h',
+      B: 'E3/q E3/q E3/q B2/e B2/e | G#2/q E2/q B2/h | G#2/q G#2/q A2/q A2/q | B2/q B2/q E2/h | E3/q E3/q E3/q B2/e B2/e | C#3/q B2/q A#2/h | G#2/q A#2/q B2/q D#2/q | E2/q F#2/q B2/h | B3/q B3/q B3/q G#3/q | D#3/q E3/q B2/h | B3/q B3/q B3/q G#3/q | D#3/q E3/q B2/h | A2/q A2/q A2/q A2/q | A2/q C#3/q F#3/h | A3/q A3/q G#3/q E3/e E3/e | B2/q B2/q E2/h | A3+A2/q A3+A2/q A3+A2/q G#3+A2/q | A2/q C#3/q F#3/q E3/q | D#3/q A3/q A3/q E3/e E3/e | B2/q B2/q E3/h',
+    },
+  }),
+};
