@@ -157,9 +157,55 @@ export const VOICE_WORLDS = [
 export const CHOIR_FOLDERS = [
   { id: 'musical', title: 'Musical · Mysterious Worlds', blurb: 'Deine Stücke fürs Musical, in Probenreihenfolge.' },
   { id: 'schule', title: 'Schulchor', blurb: 'Aktuelle Stücke aus dem Schulchor.' },
+  { id: 'bib', title: 'Chorsätze zum Üben', blurb: 'Gemeinfreie vierstimmige Choräle – Bass oder Tenor wählen, die anderen Stimmen im Mixer.' },
 ];
 export const CHOIR_PIECES = {
   // Gemeinfreier Choralsatz (Mendelssohn, bearb. W. H. Cummings 1856) nach der Mutopia-Ausgabe, nach E-Dur transponiert
+  'adeste-fideles': V({
+    title: 'Adeste Fideles (O come, all ye faithful)', by: 'J. F. Wade · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'bib',
+    tempo: 92, key: 'G', ts: [4, 4], partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'r/h. G4/q | G4/h D4/q G4/q | A4/h D4/h | B4/q A4/q B4/q C5/q | B4/h A4/q G4/q | G4/h F#4/q E4/q | F#4/q G4/q A4/q B4/q | F#4/h E4/q. D4/e | D4/w | D5/h C5/q B4/q | C5/h B4/h | A4/q B4/q G4/q A4/q | F#4/q. E4/e D4/q B4/q | B4/q A4/q B4/q C5/q | B4/h A4/q B4/q | B4/q A4/q B4/q C5/q | B4/h A4/q B4/q | C5/q B4/q A4/q G4/q | F#4/h G4/q C5/q | B4/h A4/q. G4/e | G4/h. r/q',
+      A: 'r/h. D4/q | D4/h D4/q D4/q | D4/h D4/h | D4/q D4/q D4/q E4/q | D4/h D4/q B3/q | B3/q C#4/q D4/q C#4/q | D4/h D4/q D4/q | D4/h C#4/q. D4/e | D4/w | D4/h E4/e F#4/e G4/q | G4/q F#4/q G4/h | D4/q D4/q E4/q E4/q | D4/h D4/q B4/q | B4/q A4/q B4/q C5/q | B4/h A4/q D4/q | D4/q D4/q D4/q D4/q | D4/h D4/q G4/q | E4/e F#4/e G4/q D4/q D4/e C#4/e | D4/h D4/q E4/q | D4/h D4/q. B3/e | B3/h. r/q',
+      T: 'r/h. B4/q | B4/h B4/q B4/q | A4/h A4/h | G4/q A4/q G4/q G4/q | G4/h F#4/q G4/q | G4/h A4/q A4/q | A4/q G4/q F#4/q E4/q | A4/h G4/q. F#4/e | F#4/w | B4/h C5/q D5/q | C5/h D5/h | A4/q G4/q B4/q C5/q | A4/q. G4/e F#4/q r/q | r/w | r/h. G4/q | G4/q F#4/q G4/q A4/q | G4/h F#4/q D5/q | C5/q D5/q A4/q A4/q | A4/h G4/q G4/q | G4/h F#4/q. G4/e | G4/h. r/q',
+      B: 'r/h. G3/q | G3/h B3/q G3/q | F#3/h F#3/h | G3/q F#3/q G3/q C3/q | D3/h D3/q E3/q | E3/h D3/q A2/q | D3/q B2/q F#2/q G2/q | A2/h A2/q. D3/e | D3/w | B3/h A3/q G3/q | A3/h G3/h | F#3/q G3/q E3/q C3/q | D3/h D3/q r/q | r/w | r/h. G3/q | G3/q F#3/q G3/q A3/q | G3/h F#3/q G3/q | A3/q G3/q F#3/q E3/q | D3/q C3/q B2/q C3/q | D3/h D3/q. G2/e | G2/h. r/q',
+    },
+  }),
+  'joy-to-the-world': V({
+    title: 'Joy to the World', by: 'nach G. F. Händel · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'bib',
+    tempo: 100, key: 'D', ts: [2, 4], partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'D5/q C#5/e. B4/s | A4/q. G4/e | F#4/q E4/q | D4/q. A4/e | B4/q. B4/e | C#5/q. C#5/e | D5/q. D5/e | D5/e C#5/e B4/e A4/e | A4/e. G4/s A4/e D5/e | D5/e C#5/e B4/e A4/e | A4/e. G4/s F#4/e F#4/e | F#4/e F#4/e F#4/e F#4/s G4/s | A4/q. G4/s F#4/s | E4/e E4/e E4/e E4/s F#4/s | G4/q. F#4/s E4/s | D4/e D5/q B4/e | A4/e. G4/s F#4/e G4/e | F#4/q E4/q | D4/h',
+      A: 'F#4/q A4/e. G4/s | F#4/q. E4/e | D4/q C#4/q | D4/q. A4/e | G4/q. G4/e | E4/q. E4/e | F#4/q. F#4/e | F#4/e A4/e G4/e F#4/e | F#4/e. E4/s F#4/e F#4/e | F#4/e A4/e G4/e F#4/e | F#4/e. E4/s D4/e D4/e | D4/e D4/e D4/e D4/s E4/s | F#4/q. E4/s D4/s | C#4/e C#4/e C#4/e C#4/s D4/s | E4/q. D4/s C#4/s | D4/e F#4/q G4/e | F#4/e. E4/s D4/e E4/e | D4/q C#4/q | D4/h',
+      T: 'D5/q D5/e. D5/s | D5/q. B4/e | A4/q. A4/e | F#4/q. D5/e | D5/q. D5/e | A4/q. A4/e | A4/q. A4/e | A4/q D5/q | D5/q A4/e A4/e | A4/q D5/q | D5/q A4/e r/e | r/q. A4/e | A4/e A4/e A4/e A4/e | A4/h | A4/e A4/e A4/e A4/e | F#4/e A4/q D5/e | D5/q. B4/e | A4/q A4/e G4/e | F#4/h',
+      B: 'D3/q D3/e. D3/s | D3/q. G2/e | A2/h | D3/q. F#3/e | G3/q. G3/e | A3/q. A3/e | D3/q. D3/e | D3/q D3/q | D3/q. D3/e | D3/q D3/q | D3/q. r/e | r/q. D3/e | D3/e D3/e D3/e D3/e | A3/q. A2/e~ | A2/q A2/e A2/e | D3/q. D3/e | D3/q. G2/e | A2/q A2/q | D3/h',
+    },
+  }),
+  'stille-nacht': V({
+    title: 'Stille Nacht', by: 'F. X. Gruber · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'bib',
+    tempo: 60, key: 'Bb', ts: [6, 8], partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'F4/e. G4/s F4/e D4/q. | F4/e. G4/s F4/e D4/q. | C5/q C5/e A4/q. | Bb4/q Bb4/e F4/q. | G4/q G4/e Bb4/e. A4/s G4/e | F4/e. G4/s F4/e D4/q. | G4/q G4/e Bb4/e. A4/s G4/e | F4/e. G4/s F4/e D4/q. | C5/q C5/e Eb5/e. C5/s A4/e | Bb4/q. D5/q. | Bb4/e. F4/s D4/e F4/e. Eb4/s C4/e | Bb3/h.',
+      A: 'D4/e. Eb4/s D4/e Bb3/q. | D4/e. Eb4/s D4/e Bb3/q. | Eb4/q Eb4/e C4/q. | D4/q D4/e D4/q. | Eb4/q Eb4/e G4/e. F4/s Eb4/e | D4/e. Eb4/s D4/e Bb3/q. | Eb4/q Eb4/e G4/e. F4/s Eb4/e | D4/e. Eb4/s D4/e Bb3/q. | Eb4/q Eb4/e A4/e. Eb4/s C4/e | D4/q. F4/q. | D4/e. F4/s Bb3/e D4/e. C4/s A3/e | Bb3/h.',
+      T: 'Bb4/q Bb4/e F4/q. | Bb4/q Bb4/e F4/q. | A4/q A4/e F4/q. | F4/q F4/e Bb4/q. | Bb4/q Bb4/e G4/e. A4/s Bb4/e | Bb4/e. Bb4/s Bb4/e F4/q. | Bb4/q Bb4/e G4/e. A4/s Bb4/e | Bb4/e. Bb4/s Bb4/e F4/q. | A4/q A4/e C5/e. A4/s F4/e | F4/q. Bb4/q. | Bb4/q F4/e F4/e. F4/s Eb4/e | D4/h.',
+      B: 'Bb2/q Bb2/e Bb2/q. | Bb2/q Bb2/e Bb2/q. | F3/q F3/e F3/q. | Bb2/q Bb2/e Bb2/q. | Eb3/q Eb3/e Eb3/e. Eb3/s Eb3/e | Bb2/e. Bb2/s Bb2/e Bb2/q. | Eb3/q Eb3/e Eb3/e. Eb3/s Eb3/e | Bb2/e. Bb2/s Bb2/e Bb2/q. | F3/q F3/e F3/e. F3/s F3/e | Bb2/h Bb2/q | F3/q F3/e F2/e. F2/s F2/e | Bb2/h.',
+    },
+  }),
+  'es-ist-ein-ros': V({
+    title: 'Es ist ein Ros entsprungen', by: 'Satz nach M. Praetorius', style: 'Choral (gemeinfrei)', folder: 'bib',
+    tempo: 72, key: 'F', ts: [4, 4], partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'C5/h C5/q C5/q | D5/q C5/q C5/h | A4/h Bb4/h | A4/q G4/q G4/q D4/q | F4/h C4/q E4/q | F4/h C5/h | C5/q C5/q D5/q C5/q | C5/h A4/h | Bb4/h A4/q G4/q | G4/q D4/q F4/h | C4/q E4/q F4/h | A4/q G4/q E4/q F4/q | D4/q C4/q C4/q C5/q | C5/q C5/q D5/q C5/q | C5/h A4/h | Bb4/h A4/q G4/q | F4/h E4/q F4/q~ | F4/h r/h',
+      A: 'F4/h F4/q F4/q | F4/q F4/q E4/h | D4/h D4/h | C4/h G4/q D4/q | A3/q C4/h E4/q | C4/h A4/h | A4/q F4/q F4/q F4/q | E4/h D4/h | D4/h C4/h | G4/q D4/q A3/q C4/q~ | C4/q E4/q C4/h | F4/q D4/q C4/q C4/q | B3/q C4/q C4/q E4/q | G4/q F4/q F4/q F4/q | E4/h D4/h | D4/h F4/q D4/q | C4/h C4/q C4/q~ | C4/h r/h',
+      T: 'A4/h A4/q A4/q | Bb4/q A4/q G4/h | F4/h F4/h | A4/q C5/q Bb4/q A4/q | A4/q C4/h G4/q | A4/h C5/h | C5/q A4/q Bb4/q A4/q | G4/h F4/h | F4/h A4/q C5/q | Bb4/q A4/h C4/q~ | C4/q G4/q A4/h | C5/q Bb4/q A4/q A4/q | G4/q E4/e F4/e G4/q G4/q | G4/q A4/q Bb4/q A4/q | G4/h Gb4/h | G4/h C5/q Bb4/q | A4/h G4/q A4/q~ | A4/h r/h',
+      B: 'F3/h F3/q F3/q | Bb3/q F3/q C3/h | D3/h Bb2/h | F3/q E3/q D3/h | A3/q C3/h G3/q | F3/h F3/h | F3/q F3/q Bb3/q F3/q | C3/h D3/h | Bb2/h F3/q E3/q | D3/h A3/q C3/q~ | C3/q G3/q F3/h | A3/q G3/q A3/q F3/q | G3/q C3/e D3/e E3/q C3/q | E3/q F3/q Bb2/q F3/q | C3/h D3/h | G2/h A2/q Bb2/q | C3/h C3/q F3/q~ | F3/h r/h',
+    },
+  }),
+  'lobe-den-herren': V({
+    title: 'Lobe den Herren', by: 'Stralsund 1665 · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'bib',
+    tempo: 96, key: 'F', ts: [3, 4], partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
+      S: 'F4/q F4/q C5/q | A4/q. G4/e F4/q | E4/q D4/q C4/q | D4/q E4/q F4/q | G4/h. | F4/h. | F4/q F4/q C5/q | A4/q. G4/e F4/q | E4/q D4/q C4/q | D4/q E4/q F4/q | G4/h. | F4/h. | C5/q C5/q C5/q | D5/h. | A4/q Bb4/q C5/q | C5/q. Bb4/e A4/q | G4/h. | C4/q D4/q E4/q | F4/q G4/q A4/q | G4/h. | F4/h.',
+      A: 'C4/q D4/q C4/q | C4/q. E4/e D4/q | C4/q Bb3/q A3/q | Bb3/q Bb3/q A3/q | D4/q C4/q Bb3/q | A3/h. | C4/q D4/q C4/q | C4/q. E4/e D4/q | C4/q Bb3/q A3/q | Bb3/q Bb3/q A3/q | D4/q C4/q Bb3/q | A3/h. | C4/q E4/q F4/q | F4/h. | F4/q F4/q C5/q | F4/e E4/e D4/e D4/e C4/q | C4/h. | C4/q Bb3/q Bb3/q | A3/q C4/q C4/q | D4/q C4/q Bb3/q | A3/h.',
+      T: 'A4/q A4/q G4/q | C5/q. Bb4/e A4/q | A4/e G4/e F4/q F4/q | F4/q G4/q F4/q | F4/q E4/h | F4/h. | A4/q A4/q G4/q | C5/q. Bb4/e A4/q | A4/e G4/e F4/q F4/q | F4/q G4/q F4/q | F4/q E4/h | F4/h. | A4/q Bb4/q C5/q | Bb4/h. | C5/q Bb4/q G4/q | F4/q F4/q F4/q | E4/h. | F4/q F4/q G4/q | F4/q E4/q F4/q | F4/q E4/h | F4/h.',
+      B: 'F3/q D3/q E3/q | F3/q. C3/e D3/q | A2/q Bb2/q F2/q | Bb2/q G2/q D3/q | Bb2/q C3/h | F2/h. | F3/q D3/q E3/q | F3/q. C3/e D3/q | A2/q Bb2/q F2/q | Bb2/q G2/q D3/q | Bb2/q C3/h | F2/h. | F3/q G3/q A3/q | Bb3/h. | F3/q D3/q C3/q | A2/q Bb2/q F2/q | C3/h. | A2/q Bb2/q G2/q | D3/q C3/q A2/q | Bb2/q C3/h | F2/h.',
+    },
+  }),
   'hark-herald-choral': V({
     title: 'Hark! the Herald Angels Sing', by: 'F. Mendelssohn · Choralsatz', style: 'Choral (gemeinfrei)', folder: 'schule',
     tempo: 100, key: 'E', partClefs: { S: 't', A: 't', T: 'w', B: 'v' }, parts: {
