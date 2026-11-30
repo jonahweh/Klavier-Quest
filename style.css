@@ -507,3 +507,4 @@ textarea.inp { resize: vertical; }
 .warm-list li span { color: var(--ink3); }
 .warm-list li.cur { outline: 2px solid var(--accent, #4c6ef5); }
 .warm-list li.done { opacity: .55; }
+.mix-pre { flex-basis: 100%; }

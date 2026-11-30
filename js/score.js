@@ -108,6 +108,14 @@ export function buildScore(piece) {
     const pnotes = [];
     for (const k of ['rh', 'lh']) if (piece[k]) { const v = parseVoice(piece[k], k === 'rh' ? 't' : 'b'); v.notes.forEach(n => (n.acc = true)); voices.push(v); pnotes.push(...v.notes); }
     if (pnotes.length) accParts.push({ group: 'Klavier', kind: 'piano', notes: pnotes, oct: 0 });
+    // Automatische Begleitung aus allen Chorstimmen: Klavier (Klavierauszug) und Orchester (Streicher)
+    if (piece.parts) {
+      const all = Object.entries(piece.parts).map(([g, str]) => ({ g, notes: parseVoice(str, 't').notes, oct: pc[g] === 'w' ? -12 : 0 }));
+      if (!pnotes.length) all.forEach(v => accParts.push({ group: 'Klavier', kind: 'piano', notes: v.notes, oct: v.oct, auto: true }));
+      all.forEach(v => accParts.push({ group: 'Orchester', kind: 'strings', notes: v.notes, oct: v.oct, auto: true }));
+      const low = all.find(v => v.g === 'B');
+      if (low) accParts.push({ group: 'Orchester', kind: 'strings', notes: low.notes, oct: -12, auto: true, vel: 0.7 });
+    }
     piece = { ...piece, staves: piece.staves || [ownSt, ...(piece.rh ? ['t'] : []), ...(piece.lh ? ['b'] : [])], _sel: sel };
   } else {
     if (piece.rh) voices.push(parseVoice(piece.rh, clef.rh || 't'));

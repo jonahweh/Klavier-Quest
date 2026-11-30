@@ -5,7 +5,8 @@ import { Fingerboard, parseChords, chordLabel, TOLERANCE } from './bass.js';
 import { midiName, midiLabel, parseVoice, sliceScore } from './score.js';
 import { S, save } from './store.js';
 import { PitchRoll } from './pitchroll.js';
-const PART_NAMES = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass', Klavier: 'Klavier' };
+const PART_NAMES = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass', Klavier: 'Klavier', Orchester: 'Orchester' };
+const uniqGroups = parts => { const seen = new Set(); return parts.filter(p => !seen.has(p.group) && seen.add(p.group)); };
 
 const isBlack = m => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
 
@@ -148,7 +149,8 @@ export class Player {
           <span class="muted range-info">Schleife: Nach jedem Durchgang mit mindestens 90 % geht das Tempo um 5 % hoch.</span>
         </div>
         ${this.parts ? `<div class="mix-panel" hidden>
-          ${this.parts.map(pt => `<label>${PART_NAMES[pt.group] || pt.group}<input type="range" min="0" max="1.2" step="0.05" data-mix="${pt.group}" value="${this.mixOf(pt)}"></label>`).join('')}
+          <div class="seg small mix-pre"><button data-preset="cap">A cappella</button><button data-preset="pno">Mit Klavier</button><button data-preset="orch">Mit Orchester</button></div>
+          ${uniqGroups(this.parts).map(pt => `<label>${PART_NAMES[pt.group] || pt.group}<input type="range" min="0" max="1.2" step="0.05" data-mix="${pt.group}" value="${this.mixOf(pt)}"></label>`).join('')}
           <label>Deine Stimme (nur Anhören)<input type="range" min="0" max="1.2" step="0.05" data-mix="own" value="${(S.settings.mix || {}).own ?? 1}"></label>
           <span class="muted range-info">Tipp: Erst mit lauten Mitsängern üben, dann nach und nach leiser drehen. Im Rhythmus-Modus mit Kopfhörern, damit das Mikrofon nur dich hört.</span>
         </div>` : ''}
@@ -186,7 +188,17 @@ export class Player {
   }
 
   bpm() { return Math.round(this.score.tempo * this.tempoF); }
-  mixOf(pt) { const m = S.settings.mix || {}; return m[pt.group] ?? (pt.kind === 'piano' ? 0.8 : 0.6); }
+  mixOf(pt) { const m = S.settings.mix || {}; return m[pt.group] ?? (pt.kind === 'strings' ? 0 : pt.kind === 'piano' ? (pt.auto ? 0.5 : 0.8) : 0.6); }
+  preset(k) {
+    const m = (S.settings.mix ||= {});
+    const has = g => this.parts.some(p => p.group === g);
+    for (const g of ['S', 'A', 'T', 'B']) if (has(g)) m[g] = k === 'cap' ? 0.7 : 0.45;
+    if (has('Klavier')) m.Klavier = k === 'pno' ? 0.8 : k === 'orch' ? 0.25 : 0;
+    if (has('Orchester')) m.Orchester = k === 'orch' ? 0.9 : 0;
+    save();
+    this.root.querySelectorAll('[data-mix]').forEach(i => { if (m[i.dataset.mix] != null) { i.value = m[i.dataset.mix]; Accomp.setMix(i.dataset.mix, m[i.dataset.mix]); } });
+    this.feedback(k === 'cap' ? 'A cappella: nur die Chorstimmen.' : k === 'pno' ? 'Mit Klavierbegleitung.' : 'Mit Orchesterbegleitung.', 'tip');
+  }
   mixAll() { const m = {}; (this.parts || []).forEach(pt => (m[pt.group] = this.mixOf(pt))); return m; }
   onMix(e) {
     const g = e.target.dataset?.mix; if (!g) return;
@@ -216,6 +228,7 @@ export class Player {
   async onClick(e) {
     const b = e.target.closest('button,[data-a]');
     if (!b) return;
+    if (b.dataset.preset) return this.preset(b.dataset.preset);
     if (b.dataset.part && this.o.partSel) { if (b.dataset.part === this.o.partSel.cur) return; this.destroy(); return this.o.partSel.onChange(b.dataset.part); }
     if (b.dataset.mode) {
       this.stopPreview();

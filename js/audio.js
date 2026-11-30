@@ -92,6 +92,27 @@ export const Synth = {
   },
   chord(midis, when, dur, vel, dest) { midis.forEach(m => this.note(m, when, dur, vel, dest)); },
   // Kontrabass-Klang: pizz = gezupft, sonst gestrichen
+  // Streicher: zwei leicht verstimmte Sägezähne, weicher Einsatz
+  strings(midi, when = 0, dur = 0.8, vel = 0.7, dest = null) {
+    this.init();
+    const c = getCtx();
+    const t0 = Math.max(c.currentTime, when || c.currentTime);
+    const f = midiToFreq(midi), end = t0 + Math.max(0.15, dur);
+    const g = c.createGain(); g.connect(dest || this.bus());
+    const peak = 0.07 * vel;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(peak, t0 + Math.min(0.14, dur * 0.4));
+    g.gain.setValueAtTime(peak, end);
+    g.gain.setTargetAtTime(0.0001, end, 0.12);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3200, f * 6); lp.Q.value = 0.5; lp.connect(g);
+    const lfo = c.createOscillator(); lfo.frequency.value = 5.2;
+    const lg = c.createGain(); lg.gain.value = f * 0.004; lfo.connect(lg);
+    for (const det of [-6, 6]) {
+      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det;
+      lg.connect(o.frequency); o.connect(lp); o.start(t0); o.stop(end + 0.8);
+    }
+    lfo.start(t0); lfo.stop(end + 0.8);
+  },
   // Chorstimme: weicher „Uuh“-Klang mit leichtem Vibrato
   voice(midi, when = 0, dur = 0.8, vel = 0.8, dest = null) {
     this.init();
@@ -522,11 +543,12 @@ export const Accomp = {
     this.pruns.push(master);
     this.pgains = {};
     for (const pt of parts) {
-      const g = c.createGain(); g.gain.value = mix[pt.group] ?? (pt.kind === 'piano' ? 0.8 : 0.6); g.connect(master);
-      this.pgains[pt.group] = g;
+      let g = this.pgains[pt.group];
+      if (!g) { g = c.createGain(); g.gain.value = mix[pt.group] ?? (pt.kind === 'piano' ? 0.8 : 0.6); g.connect(master); this.pgains[pt.group] = g; }
       for (const n of pt.notes) if (!n.rest && !n.tiedFrom) for (const p of n.pitches) {
         const m = p.midi + (pt.oct || 0), d = (n.playDur || n.dur) * spb;
         if (pt.kind === 'piano') Synth.note(m, t0 + n.beat * spb, d * 0.95, 0.75, g);
+        else if (pt.kind === 'strings') Synth.strings(m, t0 + n.beat * spb, d * 0.98, pt.vel || 0.8, g);
         else Synth.voice(m, t0 + n.beat * spb, d * 0.92, 0.9, g);
       }
     }
